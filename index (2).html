@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARATE HUB | Sambut Kemenangan di Tatami</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght=400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .bg-navy-deep { background-color: #0a192f; }
+        .bg-navy-light { background-color: #112240; }
+        .text-gold { color: #d4af37; }
+        .border-gold { border-color: #d4af37; }
+        .bg-gold { background-color: #d4af37; }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid #d4af37;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-[#020c1b] text-white overflow-x-hidden">
+
+    <nav class="fixed w-full z-40 bg-navy-deep/90 backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-800 tracking-tighter flex items-center gap-2">
+                <span class="text-gold"><i class="fas fa-fist-raised"></i></span>
+                <span>KARATE<span class="text-gold">HUB</span></span>
+            </div>
+            
+            <div class="flex space-x-8 font-medium text-sm uppercase tracking-widest items-center">
+                <a href="#" class="hover:text-gold transition">Home</a>
+                <a href="#fitur" class="hover:text-gold transition">Fitur</a>
+                <button onclick="openEventModal()" class="hover:text-gold transition uppercase tracking-widest focus:outline-none">Event</button>
+                <button onclick="openDojoModal()" class="hover:text-gold transition uppercase tracking-widest focus:outline-none">Dojo</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-gradient-to-br from-[#0a192f] via-[#020c1b] to-black">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center relative z-10">
+            <div class="md:w-1/2" data-aos="fade-right">
+                <h1 class="text-5xl md:text-7xl font-800 leading-tight mb-6">
+                    Sambut Kemenangan <br> Anda di <span class="text-gold">Tatami</span> Mana Pun
+                </h1>
+                <p class="text-gray-400 text-lg max-w-lg">
+                    Platform ekosistem Karate digital pertama yang menghubungkan atlet, pelatih, dan penyelenggara event di seluruh dunia dengan disiplin dan integritas.
+                </p>
+            </div>
+            <div class="md:w-1/2 mt-12 md:mt-0 relative" data-aos="fade-left">
+                <div class="absolute -inset-4 bg-gold/10 blur-3xl rounded-full"></div>
+                <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&q=80&w=800" 
+                     alt="Karate Action" 
+                     class="rounded-2xl shadow-2xl border border-gray-800 relative z-10 grayscale hover:grayscale-0 transition duration-700">
+            </div>
+        </div>
+    </section>
+
+    <section id="fitur" class="py-24 bg-[#020c1b]">
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4" data-aos="fade-up">Fitur Utama</h2>
+            <div class="h-1 w-20 bg-gold mx-auto"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl">
+            <button onclick="openEventModal()" class="text-left bg-navy-light p-8 rounded-xl card-hover border border-gray-800 focus:outline-none block w-full transition" data-aos="zoom-in" data-aos-delay="100">
+                <div class="text-gold text-3xl mb-6 flex justify-between items-center">
+                    <i class="fas fa-globe-americas"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-gold/10 text-gold px-2.5 py-1 rounded-full border border-gold/30">Buka Jadwal</span>
+                </div>
+                <h3 class="font-bold mb-3 text-xl text-white">Global Event Map</h3>
+                <p class="text-gray-400 text-sm">Visualisasi turnamen Karate di seluruh penjuru dunia secara real-time.</p>
+            </button>
+
+            <button onclick="openDojoModal()" class="text-left bg-navy-light p-8 rounded-xl card-hover border border-gray-800 focus:outline-none block w-full transition" data-aos="zoom-in" data-aos-delay="200">
+                <div class="text-gold text-3xl mb-6 flex justify-between items-center">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-green-500/10 text-green-400 px-2.5 py-1 rounded-full border border-green-500/30">Cari Rute</span>
+                </div>
+                <h3 class="font-bold mb-3 text-xl text-white">Dojo Locator</h3>
+                <p class="text-gray-400 text-sm">Temukan tempat latihan (Dojo) terverifikasi di dekat lokasi/venue event Anda.</p>
+            </button>
+
+            <button onclick="openRulebookModal()" class="text-left bg-navy-light p-8 rounded-xl card-hover border border-gray-800 focus:outline-none block w-full transition" data-aos="zoom-in" data-aos-delay="300">
+                <div class="text-gold text-3xl mb-6 flex justify-between items-center">
+                    <i class="fas fa-book-open"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-purple-500/10 text-purple-400 px-2.5 py-1 rounded-full border border-purple-500/30">Regulasi 2026</span>
+                </div>
+                <h3 class="font-bold mb-3 text-xl text-white">WKF Rulebook</h3>
+                <p class="text-gray-400 text-sm">Ebook regulasi dan aturan resmi kompetisi dari World Karate Federation (WKF) edisi terbaru.</p>
+            </button>
+        </div>
+    </section>
+
+    <div id="eventModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 transition duration-300">
+        <div class="bg-navy-light border border-gray-800 w-full max-w-3xl rounded-2xl p-6 md:p-8 relative max-h-[85vh] overflow-y-auto shadow-[0_0_50px_rgba(212,175,55,0.15)]">
+            <button onclick="closeEventModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white transition text-xl"><i class="fas fa-times"></i></button>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="text-gold text-2xl"><i class="fas fa-trophy"></i></div>
+                <h3 class="text-2xl font-bold tracking-tight">Agenda & Dokumen Kejuaraan 2026</h3>
+            </div>
+            <p class="text-gray-400 text-sm mb-6">Silakan lihat rincian pelaksanaan turnamen di bawah ini. Anda dapat mengunduh proposal kegiatan atau langsung menuju tautan registrasi resmi.</p>
+            <div class="space-y-6">
+                <div class="bg-[#0a192f] p-5 rounded-xl border border-gray-800 flex flex-col justify-between gap-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold px-2 py-0.5 rounded-md uppercase tracking-wider mb-2 inline-block">Nasional & Internasional</span>
+                            <h4 class="font-bold text-lg text-white">Piala Presiden RI Indonesia Open Championship 2026</h4>
+                            <p class="text-gray-400 text-sm mt-1"><i class="fas fa-map-marker-alt text-gold mr-2 text-xs"></i>GSG Universitas Lampung</p>
+                        </div>
+                        <div class="sm:text-right shrink-0">
+                            <span class="inline-block text-gold font-semibold text-xs bg-gold/5 border border-gold/20 px-3 py-1 rounded-lg"><i class="far fa-calendar-alt mr-2"></i>26 - 28 Juni 2026</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-800/60 justify-end">
+                        <a href="REF02 _Piala Presiden RI Indonesia Open Championship 2026 #MEI.pdf" download class="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-file-pdf text-red-400"></i> Download Proposal
+                        </a>
+                        <a href="https://karate.solidsport.id" target="_blank" class="inline-flex items-center gap-2 bg-gold hover:bg-yellow-600 text-navy-deep text-xs font-bold px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-user-plus"></i> Link Pendaftaran
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-[#0a192f] p-5 rounded-xl border border-gray-800 flex flex-col justify-between gap-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold px-2 py-0.5 rounded-md uppercase tracking-wider mb-2 inline-block">Nasional (HUT TNI AU)</span>
+                            <h4 class="font-bold text-lg text-white">Karate Championship KASAU CUP 2026</h4>
+                            <p class="text-gray-400 text-sm mt-1"><i class="fas fa-map-marker-alt text-gold mr-2 text-xs"></i>Jakarta International Velodrome</p>
+                        </div>
+                        <div class="sm:text-right shrink-0">
+                            <span class="inline-block text-gold font-semibold text-xs bg-gold/5 border border-gold/20 px-3 py-1 rounded-lg"><i class="far fa-calendar-alt mr-2"></i>10 - 12 Juli 2026</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-800/60 justify-end">
+                        <a href="BULLETIN KASAU CUP 2026.pdf" download class="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-file-pdf text-red-400"></i> Download Bulletin
+                        </a>
+                        <a href="https://karate.solidsport.id" target="_blank" class="inline-flex items-center gap-2 bg-gold hover:bg-yellow-600 text-navy-deep text-xs font-bold px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-user-plus"></i> Link Pendaftaran
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-[#0a192f] p-5 rounded-xl border border-gray-800 flex flex-col justify-between gap-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold px-2 py-0.5 rounded-md uppercase tracking-wider mb-2 inline-block">Nasional Open</span>
+                            <h4 class="font-bold text-lg text-white">Bharaduta Open Karate Championship Series 7 2026</h4>
+                            <p class="text-gray-400 text-sm mt-1"><i class="fas fa-map-marker-alt text-gold mr-2 text-xs"></i>GOR Ciracas Jakarta</p>
+                        </div>
+                        <div class="sm:text-right shrink-0">
+                            <span class="inline-block text-gold font-semibold text-xs bg-gold/5 border border-gold/20 px-3 py-1 rounded-lg"><i class="far fa-calendar-alt mr-2"></i>05 - 06 Sept 2026</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-800/60 justify-end">
+                        <a href="bharaduta open 7 2026 (1)_compressed.pdf" download class="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-file-pdf text-red-400"></i> Download Proposal
+                        </a>
+                        <a href="https://karate.solidsport.id" target="_blank" class="inline-flex items-center gap-2 bg-gold hover:bg-yellow-600 text-navy-deep text-xs font-bold px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-user-plus"></i> Link Pendaftaran
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dojoModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 transition duration-300">
+        <div class="bg-navy-light border border-gray-800 w-full max-w-2xl rounded-2xl p-6 md:p-8 relative max-h-[85vh] overflow-y-auto shadow-[0_0_50px_rgba(52,211,153,0.15)]">
+            <button onclick="closeDojoModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white transition text-xl"><i class="fas fa-times"></i></button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="text-green-400 text-2xl"><i class="fas fa-map-marked-alt"></i></div>
+                <h3 class="text-2xl font-bold tracking-tight">Dojo Tracker Sekitar Venue</h3>
+            </div>
+            <p class="text-gray-400 text-sm mb-6">Pilih lokasi pertandingan di bawah ini untuk melacak daftar Dojo Karate terdekat langsung di Google Maps:</p>
+            <div class="space-y-4">
+                <div class="bg-[#0a192f] p-5 rounded-xl border border-gray-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-bold text-white text-base">Sekitar GSG Universitas Lampung</h4>
+                        <p class="text-xs text-gray-400 mt-1">Persiapan: Piala Presiden RI 2026</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Dojo+Karate+near+GSG+Universitas+Lampung" target="_blank" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-navy-deep font-bold text-xs px-4 py-2.5 rounded-lg transition w-full sm:w-auto justify-center">
+                        <i class="fas fa-directions"></i> Cari Dojo di Maps
+                    </a>
+                </div>
+                <div class="bg-[#0a192f] p-5 rounded-xl border border-gray-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-bold text-white text-base">Sekitar Jakarta International Velodrome</h4>
+                        <p class="text-xs text-gray-400 mt-1">Persiapan: KASAU CUP 2026</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Dojo+Karate+near+Jakarta+International+Velodrome" target="_blank" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-navy-deep font-bold text-xs px-4 py-2.5 rounded-lg transition w-full sm:w-auto justify-center">
+                        <i class="fas fa-directions"></i> Cari Dojo di Maps
+                    </a>
+                </div>
+                <div class="bg-[#0a192f] p-5 rounded-xl border border-gray-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-bold text-white text-base">Sekitar GOR Ciracas Jakarta</h4>
+                        <p class="text-xs text-gray-400 mt-1">Persiapan: Bharaduta Open Series 7</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Dojo+Karate+near+GOR+Ciracas+Jakarta" target="_blank" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-navy-deep font-bold text-xs px-4 py-2.5 rounded-lg transition w-full sm:w-auto justify-center">
+                        <i class="fas fa-directions"></i> Cari Dojo di Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="rulebookModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 transition duration-300">
+        <div class="bg-navy-light border border-gray-800 w-full max-w-4xl rounded-2xl p-6 md:p-8 relative max-h-[85vh] overflow-y-auto shadow-[0_0_50px_rgba(168,85,247,0.15)]">
+            <button onclick="closeRulebookModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white transition text-xl"><i class="fas fa-times"></i></button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="text-purple-400 text-2xl"><i class="fas fa-gavel"></i></div>
+                <h3 class="text-2xl font-bold tracking-tight">WKF Rules & Regulations 2026</h3>
+            </div>
+            <p class="text-gray-400 text-sm mb-8">Unduh dokumen resmi peraturan pertandingan dari World Karate Federation (WKF) versi terupdate untuk dipelajari oleh atlet, pelatih, maupun official tim.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-[#0a192f] p-6 rounded-xl border border-gray-800 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-purple-500/10 p-3 rounded-lg text-purple-400 text-xl"><i class="fas fa-user-ninja"></i></div>
+                            <span class="text-[10px] font-bold bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded uppercase tracking-wider">Kategori Seni</span>
+                        </div>
+                        <h4 class="font-bold text-xl text-white mb-2">WKF Kata Competition Rules 2026</h4>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-6">Berisi aturan standar penilaian keindahan gerakan, daftar resmi Kata yang diakui WKF, prosedur kualifikasi, sistem gugur/round-robin, hingga tata cara protes resmi di kategori Kata.</p>
+                    </div>
+                    <a href="./WKF Kata Competition Rules 2026 MASTER COPY_V2.pdf" download="WKF_Kata_Competition_Rules_2026.pdf" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm px-4 py-3 rounded-lg transition shadow-md">
+                        <i class="fas fa-file-pdf"></i> Download KATA Rules (PDF)
+                    </a>
+                </div>
+
+                <div class="bg-[#0a192f] p-6 rounded-xl border border-gray-800 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-red-500/10 p-3 rounded-lg text-red-400 text-xl"><i class="fas fa-user-friends"></i></div>
+                            <span class="text-[10px] font-bold bg-red-500/20 text-red-300 px-2 py-0.5 rounded uppercase tracking-wider">Kategori Tarung</span>
+                        </div>
+                        <h4 class="font-bold text-xl text-white mb-2">WKF Kumite Competition Rules 2026</h4>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-6">Memuat rincian regulasi poin (Yuko, Waza-Ari, Ippon), durasi laga, jenis pelanggaran/penalti (Chui & Hansoku), aturan pelindung (protektor), kriteria cedera, serta sistem dua hakim garis.</p>
+                    </div>
+                    <a href="./WKF 2026 Kumite Competition Rules MASTER COPY_V11.pdf" download="WKF_Kumite_Competition_Rules_2026.pdf" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-4 py-3 rounded-lg transition shadow-md">
+                        <i class="fas fa-file-pdf"></i> Download KUMITE Rules (PDF)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-24 bg-navy-deep">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?auto=format&fit=crop&q=80&w=800" alt="Training" class="rounded-2xl shadow-2xl opacity-80">
+            </div>
+            <div class="md:w-1/2 md:pl-16" data-aos="fade-left">
+                <h2 class="text-4xl font-bold mb-8">Mengapa KARATE HUB?</h2>
+                <div class="space-y-8">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gold/20 p-3 rounded-lg text-gold"><i class="fas fa-bullseye"></i></div>
+                        <div>
+                            <h4 class="font-bold text-xl">Akurat & Terverifikasi</h4>
+                            <p class="text-gray-400">Data poin, bagan, dan regulasi ditarik langsung dari sumber komite resmi WKF.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gold/20 p-3 rounded-lg text-gold"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <h4 class="font-bold text-xl">Efisien</h4>
+                            <p class="text-gray-400">Hemat waktu dalam mengelola administrasi atlet dan keanggotaan.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gold/20 p-3 rounded-lg text-gold"><i class="fas fa-users"></i></div>
+                        <div>
+                            <h4 class="font-bold text-xl">Komunitas Global</h4>
+                            <p class="text-gray-400">Bergabung dengan jutaan praktisi Karate dari seluruh dunia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-t from-black to-navy-deep text-center">
+        <div class="container mx-auto px-6 flex flex-col items-center" data-aos="zoom-up">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Siap Mencetak Prestasi Baru?</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-10">Jadilah bagian dari revolusi digital Karate. Persiapkan diri Anda dan mulai perjalanan menuju sabuk hitam dunia bersama kami.</p>
+            
+            <div class="bg-navy-light/60 border border-gold/30 p-6 rounded-2xl shadow-[0_0_30px_rgba(212,175,55,0.1)] max-w-xs transition hover:border-gold/60 duration-300">
+                <img src="WhatsApp Image 2026-05-19 at 01.19.35 (1).jpeg" alt="Instagram QR Code" class="w-48 h-48 mx-auto rounded-xl object-cover mb-4 border-2 border-dashed border-gold/40 p-1">
+                <p class="text-xs font-bold uppercase tracking-widest text-gold"><i class="fab fa-instagram mr-1.5 text-sm"></i> Scan To Follow Us</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-xl font-bold mb-6 md:mb-0">
+                KARATE<span class="text-gold">HUB</span>
+            </div>
+            <div class="flex space-x-6 mb-6 md:mb-0">
+                <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                <a href="#" class="text-gray-400 hover:text-white transition">Contact</a>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="bg-gray-800 w-10 h-10 flex items-center justify-center rounded-full hover:bg-gold hover:text-navy-deep transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="bg-gray-800 w-10 h-10 flex items-center justify-center rounded-full hover:bg-gold hover:text-navy-deep transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="bg-gray-800 w-10 h-10 flex items-center justify-center rounded-full hover:bg-gold hover:text-navy-deep transition"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-sm mt-10">
+            © 2026 KARATE HUB. All rights reserved. Oss!
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        function openEventModal() {
+            document.getElementById('eventModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeEventModal() {
+            document.getElementById('eventModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openDojoModal() {
+            document.getElementById('dojoModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDojoModal() {
+            document.getElementById('dojoModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openRulebookModal() {
+            document.getElementById('rulebookModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeRulebookModal() {
+            document.getElementById('rulebookModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const m1 = document.getElementById('eventModal');
+            const m2 = document.getElementById('dojoModal');
+            const m3 = document.getElementById('rulebookModal');
+            if (event.target == m1) closeEventModal();
+            if (event.target == m2) closeDojoModal();
+            if (event.target == m3) closeRulebookModal();
+        }
+    </script>
+</body>
+</html>
